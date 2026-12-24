@@ -23,10 +23,10 @@
       --orb-3: rgba(167, 139, 250, 0.28);
 
       --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-strong: rgba(255, 255, 255, 0.78);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.42);
-      --glass-border: rgba(255, 255, 255, 0.75);
-      --glass-border-subtle: rgba(15, 23, 42, 0.07);
+      --glass-bg-strong: rgba(255, 255, 255, 0.8);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-border-subtle: rgba(15, 23, 42, 0.08);
       --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       --glass-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.75);
 
@@ -41,7 +41,7 @@
       --accent-warn: #f59e0b;
 
       --ring-track: rgba(15, 23, 42, 0.07);
-      --input-bg: rgba(255, 255, 255, 0.55);
+      --input-bg: rgba(255, 255, 255, 0.6);
       --pill-active-bg: rgba(255, 255, 255, 0.92);
       --danger-bg: rgba(244, 63, 94, 0.12);
 
@@ -61,10 +61,10 @@
       --orb-3: rgba(124, 58, 237, 0.22);
 
       --glass-bg: rgba(24, 31, 46, 0.58);
-      --glass-bg-strong: rgba(30, 39, 58, 0.78);
+      --glass-bg-strong: rgba(30, 39, 58, 0.82);
       --glass-bg-subtle: rgba(255, 255, 255, 0.05);
       --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-border-subtle: rgba(255, 255, 255, 0.08);
+      --glass-border-subtle: rgba(255, 255, 255, 0.09);
       --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --glass-shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
@@ -78,7 +78,7 @@
       --accent-blue: #0a84ff;
 
       --ring-track: rgba(255, 255, 255, 0.09);
-      --input-bg: rgba(15, 23, 42, 0.45);
+      --input-bg: rgba(15, 23, 42, 0.5);
       --pill-active-bg: rgba(255, 255, 255, 0.16);
       --danger-bg: rgba(255, 69, 58, 0.16);
     }
@@ -92,12 +92,14 @@
 
     html, body {
       min-height: 100%;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background: var(--bg-base);
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
       transition: background 0.35s var(--ease), color 0.35s var(--ease);
-      overflow-x: hidden;
     }
 
     /* Ambient Liquid Mesh Background */
@@ -132,13 +134,11 @@
       z-index: 1;
       max-width: 1040px;
       margin: 0 auto;
-      padding: calc(16px + env(safe-area-inset-top)) 20px calc(108px + env(safe-area-inset-bottom));
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom));
     }
 
     @media (min-width: 768px) {
-      .app-shell {
-        padding: 28px 32px 60px;
-      }
+      .app-shell { padding: 28px 32px 60px; }
     }
 
     /* Glass Surface */
@@ -149,6 +149,8 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-xl);
+      min-width: 0;
+      max-width: 100%;
       transition: transform 0.25s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease);
     }
 
@@ -159,6 +161,7 @@
       border: 1px solid var(--glass-border-subtle);
       box-shadow: var(--glass-shadow-sm);
       border-radius: var(--radius-lg);
+      min-width: 0;
     }
 
     /* Top Header */
@@ -166,19 +169,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 11px;
+      min-width: 0;
     }
 
     .brand-icon {
       width: 38px;
       height: 38px;
+      flex-shrink: 0;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--accent-blue), var(--accent-free));
       display: grid;
@@ -243,11 +248,11 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     }
 
-    /* Header Actions */
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -264,6 +269,7 @@
       cursor: pointer;
       box-shadow: var(--glass-shadow-sm);
       transition: transform 0.22s var(--spring), background 0.2s ease;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover { background: var(--glass-bg-strong); }
@@ -315,29 +321,34 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Grids */
+    /* Grids (strict minmax(0,1fr) prevents mobile Safari overflow) */
     .bento-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
 
-    @media (min-width: 768px) {
-      .bento-grid-2 { grid-template-columns: 1.25fr 1fr; }
-      .bento-grid-even { grid-template-columns: 1fr 1fr; }
-      .bento-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .bento-grid > *,
+    .stack > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
-    .card {
-      padding: 24px;
+    @media (min-width: 768px) {
+      .bento-grid-2 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+      .bento-grid-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+
+    .card { padding: 22px; }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .card-title {
@@ -358,6 +369,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .dot {
@@ -365,6 +377,7 @@
       height: 7px;
       border-radius: 50%;
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .dot-live {
@@ -377,22 +390,72 @@
       letter-spacing: -0.03em;
     }
 
-    /* Hero Ring Card */
+    /* Hero Ring Card & Month Stepper */
     .hero-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 28px 24px;
+      padding: 24px 20px;
     }
+
+    .month-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .today-pill {
+      border: 1px solid var(--glass-border-subtle);
+      background: rgba(0, 122, 255, 0.12);
+      color: var(--accent-blue);
+      font: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .today-pill:active { transform: scale(0.92); }
+
+    .ring-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin: 6px 0 18px;
+    }
+
+    .month-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--glass-shadow-sm);
+      transition: transform 0.22s var(--spring), background 0.2s ease;
+    }
+
+    .month-arrow:hover { background: var(--glass-bg-strong); }
+    .month-arrow:active { transform: scale(0.88); }
 
     .ring-wrapper {
       position: relative;
-      width: 248px;
-      height: 248px;
-      margin: 6px auto 22px;
+      width: min(236px, 60vw);
+      height: min(236px, 60vw);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .ring-svg {
@@ -412,7 +475,7 @@
       fill: none;
       stroke-width: 20;
       stroke-linecap: round;
-      transition: stroke-dasharray 0.7s var(--ease), stroke-dashoffset 0.7s var(--ease);
+      transition: stroke-dasharray 0.65s var(--ease), stroke-dashoffset 0.65s var(--ease);
     }
 
     .ring-center {
@@ -422,11 +485,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
 
     .ring-label {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -435,21 +498,35 @@
     }
 
     .ring-value {
-      font-size: 2.15rem;
+      font-size: clamp(1.65rem, 5.5vw, 2.15rem);
       font-weight: 700;
       line-height: 1.05;
     }
 
     .ring-sub {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
       margin-top: 6px;
       font-weight: 500;
     }
 
+    .periodic-note {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .ring-legend {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       width: 100%;
     }
@@ -463,18 +540,20 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 4px;
     }
 
     .legend-val {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Allowance / Right Column Cards */
+    /* Right Column Cards */
     .stack {
       display: flex;
       flex-direction: column;
@@ -482,21 +561,19 @@
     }
 
     .big-stat {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 700;
       line-height: 1.1;
     }
 
     .stat-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-top: 14px;
     }
 
-    .mini-box {
-      padding: 14px;
-    }
+    .mini-box { padding: 14px; }
 
     .mini-box label {
       display: block;
@@ -507,11 +584,10 @@
     }
 
     .mini-box strong {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
     }
 
-    /* Progress Bar */
     .progress-track {
       width: 100%;
       height: 8px;
@@ -527,12 +603,12 @@
       transition: width 0.6s var(--ease);
     }
 
-    /* Currency Pills */
+    /* Conversion Card */
     .pill-group {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .chip {
@@ -557,6 +633,69 @@
       box-shadow: 0 4px 12px rgba(0, 122, 255, 0.28);
     }
 
+    .conv-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .conv-box {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+    }
+
+    .conv-box span {
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .conv-input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .autofill-btn {
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-bg-subtle);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s var(--spring);
+    }
+
+    .autofill-btn.synced {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.32);
+      color: var(--accent-free);
+    }
+
+    .autofill-btn:active { transform: scale(0.94); }
+
     /* Breakdown Rows (Overview) */
     .breakdown-list {
       display: flex;
@@ -574,6 +713,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 10px;
       font-size: 0.9rem;
     }
 
@@ -582,11 +722,31 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
     }
 
     .breakdown-meta {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--text-secondary);
+    }
+
+    .freq-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* Overview Month Switcher Bar */
+    .ov-month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 12px 16px;
     }
 
     /* Finances Editor */
@@ -599,24 +759,29 @@
 
     .item-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
       padding: 12px 14px;
       border-radius: var(--radius-md);
       background: var(--glass-bg-subtle);
       border: 1px solid var(--glass-border-subtle);
-      transition: opacity 0.25s ease, transform 0.2s ease;
+      transition: opacity 0.25s ease;
     }
 
-    .item-row.inactive {
-      opacity: 0.48;
+    .item-row.inactive { opacity: 0.48; }
+
+    .item-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
     }
 
     .item-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
       min-width: 0;
     }
@@ -629,15 +794,44 @@
       font-size: 0.94rem;
       font-weight: 600;
       width: 100%;
+      min-width: 0;
       outline: none;
-      text-overflow: ellipsis;
     }
 
     .item-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+    }
+
+    .item-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border-subtle);
+    }
+
+    .mini-select,
+    .mini-date {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 10px;
+      padding: 5px 9px;
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      outline: none;
+      min-width: 0;
+    }
+
+    .schedule-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-left: auto;
     }
 
     .amount-wrap {
@@ -647,7 +841,7 @@
       background: var(--input-bg);
       border: 1px solid var(--glass-border-subtle);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 6px 9px;
     }
 
     .amount-wrap span {
@@ -657,7 +851,7 @@
     }
 
     .amount-input {
-      width: 72px;
+      width: 68px;
       background: transparent;
       border: none;
       color: var(--text-primary);
@@ -669,7 +863,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Hide number spinners */
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -679,16 +872,12 @@
     /* iOS Switch */
     .switch {
       position: relative;
-      width: 46px;
-      height: 28px;
+      width: 44px;
+      height: 26px;
       flex-shrink: 0;
     }
 
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
+    .switch input { opacity: 0; width: 0; height: 0; }
 
     .slider {
       position: absolute;
@@ -702,8 +891,8 @@
     .slider::before {
       content: "";
       position: absolute;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       left: 3px;
       top: 3px;
       background: #fff;
@@ -712,27 +901,37 @@
       transition: transform 0.28s var(--spring);
     }
 
-    .switch input:checked + .slider {
-      background: var(--accent-optional);
-    }
-
-    .switch input:checked + .slider::before {
-      transform: translateX(18px);
-    }
+    .switch input:checked + .slider { background: var(--accent-optional); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
 
     /* Quick Add Form */
     .add-form {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px auto;
       gap: 8px;
     }
 
+    .add-form-fixed {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: 8px;
+    }
+
+    .add-form-fixed-controls {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     .glass-input {
-      flex: 1;
+      width: 100%;
       min-width: 0;
       background: var(--input-bg);
       border: 1px solid var(--glass-border-subtle);
       border-radius: var(--radius-md);
-      padding: 11px 14px;
+      padding: 10px 12px;
       color: var(--text-primary);
       font: inherit;
       font-size: 0.9rem;
@@ -745,10 +944,7 @@
       box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
     }
 
-    .glass-input.amt {
-      flex: 0 0 105px;
-      text-align: right;
-    }
+    .glass-input.amt { text-align: right; }
 
     .btn-primary {
       border: none;
@@ -757,7 +953,7 @@
       font: inherit;
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 0 16px;
+      padding: 10px 16px;
       border-radius: var(--radius-md);
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(0, 122, 255, 0.25);
@@ -774,7 +970,7 @@
       font: inherit;
       font-size: 0.82rem;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: var(--radius-pill);
       cursor: pointer;
       transition: transform 0.2s var(--spring), background 0.2s ease;
@@ -783,8 +979,8 @@
     .btn-ghost:active { transform: scale(0.94); }
 
     .btn-del {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: none;
       background: transparent;
@@ -792,15 +988,23 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
       transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--spring);
     }
 
-    .btn-del:hover {
-      background: var(--danger-bg);
-      color: var(--accent-fixed);
+    .btn-del:hover { background: var(--danger-bg); color: var(--accent-fixed); }
+    .btn-del:active { transform: scale(0.88); }
+
+    /* Cloud Sync Panel */
+    .sync-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .btn-del:active { transform: scale(0.88); }
+    .sync-panel.open { display: flex; }
 
     .muted { color: var(--text-secondary); font-size: 0.82rem; }
     .over-budget { color: var(--accent-fixed) !important; }
@@ -808,108 +1012,45 @@
 
     .footer-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 14px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--glass-border-subtle);
     }
 
     .empty-state {
       text-align: center;
-      padding: 18px;
+      padding: 16px;
       color: var(--text-muted);
       font-size: 0.85rem;
     }
 
-    /* ---------- Mobile & Grid Overflow Fix ---------- */
-html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
+    .hidden { display: none !important; }
 
-.bento-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
+    /* Mobile Tuning (prevents Safari zoom & clipping) */
+    @media (max-width: 560px) {
+      .app-shell { padding-left: 14px; padding-right: 14px; }
+      .card, .hero-card { padding: 18px 15px; }
+      .item-row { padding: 10px 12px; }
+      .item-name-input, .amount-input, .glass-input, .conv-input { font-size: 16px; }
+      .amount-input { width: 62px; }
 
-.bento-grid > *,
-.stack > *,
-.card,
-.glass {
-  min-width: 0;
-  max-width: 100%;
-}
+      .add-form {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .add-form .glass-input:first-child {
+        grid-column: 1 / -1;
+      }
+      .add-form .glass-input.amt { text-align: left; }
 
-.ring-legend {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.stat-row {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-@media (min-width: 768px) {
-  .bento-grid-2 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  .bento-grid-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bento-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (max-width: 560px) {
-  .app-shell {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  .card,
-  .hero-card {
-    padding: 18px 16px;
-  }
-
-  .item-row {
-    padding: 10px 12px;
-    gap: 8px;
-  }
-
-  .item-left {
-    gap: 8px;
-  }
-
-  .item-name-input,
-  .amount-input,
-  .glass-input {
-    font-size: 16px; /* Prevents iOS Safari zoom on focus */
-    min-width: 0;
-  }
-
-  .amount-input {
-    width: 62px;
-  }
-
-  /* Clean 2-row quick-add layout on iPhone */
-  .add-form {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-  }
-
-  .add-form .glass-input:first-child {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-
-  .add-form .glass-input.amt {
-    flex: unset;
-    width: 100%;
-    text-align: left;
-  }
-
-  .add-form .btn-primary {
-    padding: 11px 22px;
-  }
-
-  .legend-val {
-    font-size: 0.92rem;
-  }
-}
+      .add-form-fixed {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .add-form-fixed .glass-input.amt { text-align: left; }
+      .add-form-fixed-controls .btn-primary { margin-left: auto; }
+      .legend-val { font-size: 0.9rem; }
+    }
   </style>
 </head>
 <body>
@@ -931,7 +1072,7 @@ html, body {
         </div>
         <div>
           <h1>iSpend</h1>
-          <span id="current-month-label">Monthly Flow</span>
+          <span id="header-month-label">Monthly Flow</span>
         </div>
       </div>
 
@@ -943,6 +1084,7 @@ html, body {
       </nav>
 
       <div class="header-actions">
+        <span class="badge hidden" id="header-sync-badge"><span class="dot dot-live"></span>Synced</span>
         <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Switch Light / Dark Glass">
           <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -954,26 +1096,41 @@ html, body {
     <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
     <main id="view-home" class="view active">
       <div class="bento-grid bento-grid-2">
-        <!-- Hero Circle Diagram -->
+        <!-- Hero Circle Diagram with Month Arrows -->
         <section class="glass hero-card">
-          <div class="card-header" style="width:100%; margin-bottom:6px;">
-            <span class="card-title">Monthly Balance</span>
+          <div class="card-header" style="width:100%; margin-bottom:4px;">
+            <div class="month-title-group">
+              <span class="card-title" id="hero-month-title">Month</span>
+              <button class="today-pill hidden" id="home-today-btn">Today</button>
+            </div>
             <span class="badge" id="home-status-badge">Healthy</span>
           </div>
 
-          <div class="ring-wrapper">
-            <svg class="ring-svg" viewBox="0 0 220 220">
-              <circle class="ring-track" cx="110" cy="110" r="90"></circle>
-              <circle id="seg-fixed" class="ring-seg" cx="110" cy="110" r="90" stroke="var(--accent-fixed)" stroke-dasharray="0 565.5"></circle>
-              <circle id="seg-optional" class="ring-seg" cx="110" cy="110" r="90" stroke="var(--accent-optional)" stroke-dasharray="0 565.5"></circle>
-              <circle id="seg-free" class="ring-seg" cx="110" cy="110" r="90" stroke="var(--accent-free)" stroke-dasharray="0 565.5"></circle>
-            </svg>
-            <div class="ring-center">
-              <span class="ring-label" id="ring-center-label">Free to Spend</span>
-              <span class="ring-value num" id="ring-free-amount">€0</span>
-              <span class="ring-sub num" id="ring-free-pct">0% of income</span>
+          <div class="ring-stage">
+            <button class="month-arrow" data-month-step="-1" aria-label="Previous month">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+
+            <div class="ring-wrapper">
+              <svg class="ring-svg" viewBox="0 0 220 220">
+                <circle class="ring-track" cx="110" cy="110" r="90"></circle>
+                <circle id="seg-fixed" class="ring-seg" cx="110" cy="110" r="90" stroke="var(--accent-fixed)" stroke-dasharray="0 565.5"></circle>
+                <circle id="seg-optional" class="ring-seg" cx="110" cy="110" r="90" stroke="var(--accent-optional)" stroke-dasharray="0 565.5"></circle>
+                <circle id="seg-free" class="ring-seg" cx="110" cy="110" r="90" stroke="var(--accent-free)" stroke-dasharray="0 565.5"></circle>
+              </svg>
+              <div class="ring-center">
+                <span class="ring-label" id="ring-center-label">Free to Spend</span>
+                <span class="ring-value num" id="ring-free-amount">€0</span>
+                <span class="ring-sub num" id="ring-free-pct">0% of income</span>
+              </div>
             </div>
+
+            <button class="month-arrow" data-month-step="1" aria-label="Next month">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
           </div>
+
+          <div class="periodic-note hidden" id="home-periodic-note"></div>
 
           <div class="ring-legend">
             <div class="glass-sm legend-pill">
@@ -997,7 +1154,7 @@ html, body {
           <section class="glass card">
             <div class="card-header">
               <span class="card-title">Safe-to-Spend Pace</span>
-              <span class="badge num" id="days-left-badge">0 days left</span>
+              <span class="badge num" id="days-left-badge">0 days</span>
             </div>
             <div class="big-stat num" id="daily-allowance">€0 <span style="font-size:0.9rem; font-weight:500; color:var(--text-secondary)">/ day</span></div>
             <div class="stat-row">
@@ -1013,17 +1170,27 @@ html, body {
             <div class="progress-track" title="Month progress">
               <div id="month-progress-bar" class="progress-fill" style="background:var(--accent-blue); width:0%;"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; margin-top:7px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:8px;">
               <span class="muted" id="month-progress-label">Month progress</span>
-              <button class="btn-ghost" style="padding:3px 10px; font-size:0.74rem;" data-jump="finances">Edit Finances →</button>
+              <button class="btn-ghost" style="padding:4px 10px; font-size:0.74rem;" data-jump="finances">Edit Finances →</button>
             </div>
           </section>
 
-          <!-- Live ECB Currency Converter (Frankfurter API) -->
+          <!-- Live Conversion Card (Frankfurter ECB API) -->
           <section class="glass card">
             <div class="card-header">
-              <span class="card-title">Live FX Purchasing Power</span>
+              <span class="card-title">Conversion</span>
               <span class="badge" id="fx-status"><span class="dot dot-live"></span>ECB Live</span>
+            </div>
+
+            <div class="conv-input-row">
+              <div class="conv-box">
+                <span>€</span>
+                <input id="conv-amount-input" class="conv-input" type="number" step="0.01" min="0" placeholder="0" aria-label="Amount in EUR to convert" />
+              </div>
+              <button id="conv-autofill-btn" class="autofill-btn synced" type="button" title="Auto-fill with Free to Spend">
+                <span class="dot" style="background:currentColor;"></span>Free to Spend
+              </button>
             </div>
 
             <div class="pill-group" id="fx-pills">
@@ -1043,16 +1210,30 @@ html, body {
 
     <!-- ==================== VIEW 2: OVERVIEW ==================== -->
     <main id="view-overview" class="view">
+      <!-- Month Switcher synced with Homepage -->
+      <div class="glass ov-month-bar">
+        <button class="month-arrow" style="width:34px; height:34px;" data-month-step="-1" aria-label="Previous month">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="month-title-group">
+          <strong id="ov-month-title" style="font-size:0.98rem;">Month</strong>
+          <button class="today-pill hidden" id="ov-today-btn">Today</button>
+        </div>
+        <button class="month-arrow" style="width:34px; height:34px;" data-month-step="1" aria-label="Next month">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
       <div class="bento-grid bento-grid-3" style="margin-bottom:18px;">
         <section class="glass card">
-          <span class="card-title">Total Outgoing</span>
+          <span class="card-title">Month Outgoing</span>
           <div class="big-stat num" id="ov-total-out" style="margin-top:8px;">€0</div>
           <p class="muted num" id="ov-out-pct" style="margin-top:4px;">0% of income</p>
         </section>
         <section class="glass card">
-          <span class="card-title">Annual Free Cashflow</span>
+          <span class="card-title">True Annual Free Cash</span>
           <div class="big-stat num positive" id="ov-annual-free" style="margin-top:8px;">€0</div>
-          <p class="muted" style="margin-top:4px;">Projected × 12 months</p>
+          <p class="muted" style="margin-top:4px;">Includes quarterly &amp; annual bills</p>
         </section>
         <section class="glass card">
           <span class="card-title">Annual Optional / Invested</span>
@@ -1064,7 +1245,7 @@ html, body {
       <!-- Allocation Bar -->
       <section class="glass card" style="margin-bottom:18px;">
         <div class="card-header">
-          <span class="card-title">Income Allocation Split</span>
+          <span class="card-title">Month Allocation Split</span>
           <span class="badge">Target 50 / 30 / 20</span>
         </div>
         <div class="progress-track" style="height:14px; gap:3px; background:transparent;">
@@ -1079,11 +1260,11 @@ html, body {
         </div>
       </section>
 
-      <!-- Detailed Breakdown -->
+      <!-- Detailed Breakdown + Data/Sync -->
       <div class="bento-grid bento-grid-even">
         <section class="glass card">
           <div class="card-header">
-            <span class="card-title">Expense Breakdown</span>
+            <span class="card-title">Active Expenses This Month</span>
             <span class="badge num" id="ov-expense-count">0 active</span>
           </div>
           <div id="ov-expense-list" class="breakdown-list"></div>
@@ -1091,13 +1272,35 @@ html, body {
 
         <section class="glass card">
           <div class="card-header">
-            <span class="card-title">Income Sources &amp; Data</span>
+            <span class="card-title">Income &amp; Sync</span>
             <span class="badge num" id="ov-income-count">0 sources</span>
           </div>
           <div id="ov-income-list" class="breakdown-list"></div>
-          <div class="footer-actions" style="margin-top:22px; padding-top:16px; border-top:1px solid var(--glass-border-subtle);">
+
+          <div class="footer-actions">
             <button class="btn-ghost" id="export-btn">Export JSON</button>
-            <button class="btn-ghost" id="reset-btn">Reset Demo Data</button>
+            <button class="btn-ghost" id="import-btn">Import JSON</button>
+            <input type="file" id="import-file" accept=".json,application/json" class="hidden" />
+            <button class="btn-ghost" id="toggle-sync-panel-btn">Cloud Sync</button>
+            <button class="btn-ghost" id="reset-btn">Reset Demo</button>
+          </div>
+
+          <!-- GitHub Gist Cloud Sync Drawer -->
+          <div id="sync-panel" class="glass-sm sync-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:0.88rem;">GitHub Gist Auto-Sync</strong>
+              <span class="muted" id="sync-status-text">Local only</span>
+            </div>
+            <p class="muted" style="font-size:0.76rem; line-height:1.4;">
+              Auto-saves to a private Gist across your iPhone and desktop. Leave Gist ID blank on your first device to create one automatically.
+            </p>
+            <input id="sync-token-input" class="glass-input" type="password" placeholder="GitHub Token (gist scope)" autocomplete="off" />
+            <input id="sync-gist-input" class="glass-input" type="text" placeholder="Gist ID (optional on first setup)" autocomplete="off" />
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-primary" id="sync-connect-btn" type="button" style="padding:8px 14px; font-size:0.82rem;">Save &amp; Sync</button>
+              <button class="btn-ghost" id="sync-now-btn" type="button">Sync Now</button>
+              <button class="btn-ghost" id="sync-disconnect-btn" type="button">Disconnect</button>
+            </div>
           </div>
         </section>
       </div>
@@ -1120,17 +1323,29 @@ html, body {
           </form>
         </section>
 
-        <!-- Fixed Expenses -->
+        <!-- Fixed Expenses (with Frequency & Start Date) -->
         <section class="glass card">
           <div class="card-header">
-            <span class="card-title">Fixed Expenses</span>
+            <div>
+              <span class="card-title">Fixed Expenses</span>
+              <p class="muted" id="fin-fixed-sub" style="margin-top:2px; font-size:0.75rem;">Shown for selected month</p>
+            </div>
             <span class="badge num" style="color:var(--accent-fixed);" id="fin-fixed-total">€0</span>
           </div>
           <div id="list-fixed" class="section-list"></div>
-          <form class="add-form" data-type="fixed">
-            <input class="glass-input" type="text" placeholder="Rent, car, insurance…" required />
-            <input class="glass-input amt" type="number" step="0.01" min="0" placeholder="€0" required />
-            <button class="btn-primary" type="submit">Add</button>
+          <form class="add-form-fixed" data-type="fixed" id="add-fixed-form">
+            <input class="glass-input" type="text" name="name" placeholder="Rent, insurance, road tax…" required />
+            <input class="glass-input amt" type="number" name="amount" step="0.01" min="0" placeholder="€0" required />
+            <div class="add-form-fixed-controls">
+              <select class="mini-select" name="frequency" id="add-fixed-freq" aria-label="Billing frequency">
+                <option value="monthly">Monthly</option>
+                <option value="weekly">Weekly</option>
+                <option value="quarterly">Per Quarter</option>
+                <option value="annual">Annual</option>
+              </select>
+              <input class="mini-date hidden" type="date" name="startDate" id="add-fixed-start" aria-label="Start date" />
+              <button class="btn-primary" type="submit" style="margin-left:auto;">Add</button>
+            </div>
           </form>
         </section>
       </div>
@@ -1171,7 +1386,7 @@ html, body {
   </nav>
 
   <script>
-    // ---------- Dynamic PWA Manifest (Single-File Friendly) ----------
+    // ---------- Dynamic PWA Manifest ----------
     (() => {
       const manifest = {
         name: "iSpend",
@@ -1188,21 +1403,35 @@ html, body {
       document.head.appendChild(link);
     })();
 
-    // ---------- State & Defaults ----------
+    // ---------- Constants & State ----------
     const STORAGE_KEY = "ispend_data_v1";
     const FX_CACHE_KEY = "ispend_fx_cache_v1";
     const THEME_KEY = "ispend_theme_v1";
+    const SYNC_KEY = "ispend_sync_cfg_v1";
+
+    const FREQ_LABELS = {
+      weekly: "Weekly",
+      monthly: "Monthly",
+      quarterly: "Quarterly",
+      annual: "Annual"
+    };
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
 
     const DEFAULT_DATA = {
+      updatedAt: Date.now(),
       income: [
         { id: "i1", name: "Monthly Salary", amount: 2850 },
         { id: "i2", name: "Side Projects", amount: 350 }
       ],
       fixed: [
-        { id: "f1", name: "Housing & Utilities", amount: 850 },
-        { id: "f2", name: "Car, Fuel & Insurance", amount: 320 },
-        { id: "f3", name: "Groceries", amount: 300 },
-        { id: "f4", name: "Phone & Subscriptions", amount: 95 }
+        { id: "f1", name: "Housing & Utilities", amount: 850, frequency: "monthly", startDate: "" },
+        { id: "f2", name: "Groceries", amount: 75, frequency: "weekly", startDate: "" },
+        { id: "f3", name: "Road Tax", amount: 135, frequency: "quarterly", startDate: `${new Date().getFullYear()}-01-01` },
+        { id: "f4", name: "Annual Insurance", amount: 420, frequency: "annual", startDate: `${new Date().getFullYear()}-03-01` }
       ],
       optional: [
         { id: "o1", name: "ETF Investments", amount: 400, enabled: true },
@@ -1211,7 +1440,19 @@ html, body {
       ]
     };
 
+    const nowDate = new Date();
+    let viewYear = nowDate.getFullYear();
+    let viewMonth = nowDate.getMonth(); // 0-11
+
     let state = loadState();
+    let syncCfg = loadSyncCfg();
+    let syncTimer = null;
+
+    let convState = {
+      autoFill: true,
+      customAmount: 0
+    };
+
     let fxState = {
       selected: "USD",
       rates: { USD: 1.08, GBP: 0.85, CHF: 0.94, CAD: 1.48, JPY: 162 },
@@ -1219,20 +1460,60 @@ html, body {
       live: false
     };
 
-    const CURRENCY_SYMBOLS = { EUR: "€", USD: "$", GBP: "£", CHF: "CHF ", CAD: "CA$", JPY: "¥" };
+    function normalizeState(raw) {
+      const base = raw && typeof raw === "object" ? raw : structuredClone(DEFAULT_DATA);
+      return {
+        updatedAt: Number(base.updatedAt) || Date.now(),
+        income: Array.isArray(base.income) ? base.income.map(x => ({
+          id: String(x.id || `i${Date.now()}${Math.random()}`),
+          name: String(x.name || ""),
+          amount: Math.max(0, Number(x.amount) || 0)
+        })) : [],
+        fixed: Array.isArray(base.fixed) ? base.fixed.map(x => ({
+          id: String(x.id || `f${Date.now()}${Math.random()}`),
+          name: String(x.name || ""),
+          amount: Math.max(0, Number(x.amount) || 0),
+          frequency: ["weekly", "monthly", "quarterly", "annual"].includes(x.frequency) ? x.frequency : "monthly",
+          startDate: typeof x.startDate === "string" ? x.startDate : ""
+        })) : [],
+        optional: Array.isArray(base.optional) ? base.optional.map(x => ({
+          id: String(x.id || `o${Date.now()}${Math.random()}`),
+          name: String(x.name || ""),
+          amount: Math.max(0, Number(x.amount) || 0),
+          enabled: x.enabled !== false
+        })) : []
+      };
+    }
 
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return normalizeState(JSON.parse(saved));
+      } catch (e) {}
+      return normalizeState(structuredClone(DEFAULT_DATA));
+    }
+
+    function saveState(triggerCloud = true) {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (triggerCloud && syncCfg.token && syncCfg.gistId) {
+        scheduleCloudPush();
+      }
+    }
+
+    function loadSyncCfg() {
+      try {
+        const saved = localStorage.getItem(SYNC_KEY);
         if (saved) return JSON.parse(saved);
       } catch (e) {}
-      return structuredClone(DEFAULT_DATA);
+      return { token: "", gistId: "" };
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveSyncCfg() {
+      localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg));
     }
 
+    // ---------- Formatters ----------
     function fmtEUR(n) {
       return new Intl.NumberFormat("en-IE", {
         style: "currency",
@@ -1249,44 +1530,137 @@ html, body {
       }).format(n);
     }
 
-    // ---------- Calculations ----------
+    function getMonthName(year, month) {
+      return new Date(year, month, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    }
+
+    function isCurrentMonth() {
+      const t = new Date();
+      return viewYear === t.getFullYear() && viewMonth === t.getMonth();
+    }
+
+    // ---------- Fixed Expense Frequency Logic ----------
+    function getStartMonthIndex(item) {
+      if (item.startDate && /^\d{4}-\d{2}/.test(item.startDate)) {
+        const [y, m] = item.startDate.split("-").map(Number);
+        return y * 12 + (m - 1);
+      }
+      // Fallback anchor if no start date was set
+      return nowDate.getFullYear() * 12 + nowDate.getMonth();
+    }
+
+    function getFixedAmountForMonth(item, year, month) {
+      const amt = Number(item.amount) || 0;
+      const freq = item.frequency || "monthly";
+      if (freq === "monthly") return amt;
+      if (freq === "weekly") return amt * (52 / 12);
+
+      const viewIdx = year * 12 + month;
+      const startIdx = getStartMonthIndex(item);
+      if (viewIdx < startIdx) return 0;
+
+      if (freq === "quarterly") {
+        return (viewIdx - startIdx) % 3 === 0 ? amt : 0;
+      }
+      if (freq === "annual") {
+        return (viewIdx - startIdx) % 12 === 0 ? amt : 0;
+      }
+      return amt;
+    }
+
+    function getScheduleHint(item) {
+      const freq = item.frequency || "monthly";
+      if (freq === "weekly") return `≈ ${fmtEUR((Number(item.amount) || 0) * (52 / 12))}/mo`;
+      if (freq === "monthly") return "Every month";
+
+      const monthsShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const startIdx = getStartMonthIndex(item);
+      const startM = ((startIdx % 12) + 12) % 12;
+
+      if (freq === "quarterly") {
+        const hits = [0, 3, 6, 9].map(o => monthsShort[(startM + o) % 12]);
+        return `Hits ${hits.join(", ")}`;
+      }
+      if (freq === "annual") {
+        return `Hits every ${monthsShort[startM]}`;
+      }
+      return "";
+    }
+
+    function getAnnualFixedTotal() {
+      return state.fixed.reduce((sum, item) => {
+        const amt = Number(item.amount) || 0;
+        const f = item.frequency || "monthly";
+        if (f === "weekly") return sum + amt * 52;
+        if (f === "quarterly") return sum + amt * 4;
+        if (f === "annual") return sum + amt;
+        return sum + amt * 12;
+      }, 0);
+    }
+
+    // ---------- Calculations for Selected Month ----------
     function computeMetrics() {
       const income = state.income.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const fixed = state.fixed.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+
+      const fixedBreakdown = state.fixed.map(item => ({
+        ...item,
+        monthAmount: getFixedAmountForMonth(item, viewYear, viewMonth)
+      }));
+
+      const fixed = fixedBreakdown.reduce((s, x) => s + x.monthAmount, 0);
+      const periodicHits = fixedBreakdown.filter(x => (x.frequency === "quarterly" || x.frequency === "annual") && x.monthAmount > 0);
+
       const activeOptionalItems = state.optional.filter(x => x.enabled);
       const optional = activeOptionalItems.reduce((s, x) => s + (Number(x.amount) || 0), 0);
       const totalOut = fixed + optional;
       const free = income - totalOut;
 
-      const now = new Date();
-      const totalDays = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-      const currentDay = now.getDate();
-      const daysRemaining = Math.max(1, totalDays - currentDay + 1);
-      const monthPct = Math.round((currentDay / totalDays) * 100);
+      const totalDays = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const today = new Date();
+      const current = isCurrentMonth();
+      const isPast = viewYear < today.getFullYear() || (viewYear === today.getFullYear() && viewMonth < today.getMonth());
+
+      const daysForPace = current ? Math.max(1, totalDays - today.getDate() + 1) : totalDays;
+      const monthPct = current ? Math.round((today.getDate() / totalDays) * 100) : (isPast ? 100 : 0);
+
+      const annualIncome = income * 12;
+      const annualFixed = getAnnualFixedTotal();
+      const annualOptional = optional * 12;
 
       return {
         income,
         fixed,
+        fixedBreakdown,
+        periodicHits,
         optional,
         totalOut,
         free,
         activeOptionalCount: activeOptionalItems.length,
         totalOptionalCount: state.optional.length,
-        daysRemaining,
+        daysForPace,
         totalDays,
         monthPct,
-        dailyFree: free / daysRemaining,
-        weeklyFree: free / 4.33
+        isCurrent: current,
+        isPast,
+        dailyFree: free / daysForPace,
+        weeklyFree: free / 4.33,
+        annualFree: annualIncome - annualFixed - annualOptional,
+        annualOptional
       };
     }
 
     // ---------- Render Home & Overview ----------
     function renderAll() {
       const m = computeMetrics();
+      const monthStr = getMonthName(viewYear, viewMonth);
 
-      // Month label
-      const monthStr = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
-      document.getElementById("current-month-label").textContent = monthStr;
+      document.getElementById("header-month-label").textContent = monthStr;
+      document.getElementById("hero-month-title").textContent = monthStr;
+      document.getElementById("ov-month-title").textContent = monthStr;
+      document.getElementById("fin-fixed-sub").textContent = `Total for ${monthStr}`;
+
+      document.getElementById("home-today-btn").classList.toggle("hidden", m.isCurrent);
+      document.getElementById("ov-today-btn").classList.toggle("hidden", m.isCurrent);
 
       // Ring SVG Math (r = 90 -> C = 565.4867)
       const C = 2 * Math.PI * 90;
@@ -1296,7 +1670,7 @@ html, body {
       const optFrac = Math.min(1 - fixedFrac, m.optional / denom);
       const freeFrac = m.free > 0 ? Math.min(1 - fixedFrac - optFrac, m.free / denom) : 0;
 
-      const gap = 8; // clean pill separation
+      const gap = 8;
       const setSeg = (id, frac, startFrac) => {
         const el = document.getElementById(id);
         const len = Math.max(0, frac * C - (frac > 0.02 ? gap : 0));
@@ -1332,28 +1706,40 @@ html, body {
       const freePct = m.income > 0 ? Math.round((m.free / m.income) * 100) : 0;
       pctEl.textContent = `${freePct}% of income`;
 
+      // Periodic Bills Note (Quarterly / Annual hitting this month)
+      const periodicNote = document.getElementById("home-periodic-note");
+      if (m.periodicHits.length) {
+        const list = m.periodicHits.map(x => `${x.name} (${fmtEUR(x.monthAmount)})`).join(" · ");
+        periodicNote.textContent = `Includes: ${list}`;
+        periodicNote.classList.remove("hidden");
+      } else {
+        periodicNote.classList.add("hidden");
+      }
+
       // Home Legend & Pacing
       document.getElementById("home-income").textContent = fmtEUR(m.income);
       document.getElementById("home-fixed").textContent = fmtEUR(m.fixed);
       document.getElementById("home-optional").textContent = fmtEUR(m.optional);
 
-      document.getElementById("days-left-badge").textContent = `${m.daysRemaining}d left`;
+      document.getElementById("days-left-badge").textContent = m.isCurrent ? `${m.daysForPace}d left` : `${m.totalDays}d month`;
       document.getElementById("daily-allowance").innerHTML = `${fmtEUR(Math.max(0, m.dailyFree))} <span style="font-size:0.9rem; font-weight:500; color:var(--text-secondary)">/ day</span>`;
       document.getElementById("weekly-allowance").textContent = fmtEUR(Math.max(0, m.weeklyFree));
       document.getElementById("active-optional-count").textContent = `${m.activeOptionalCount} / ${m.totalOptionalCount} on`;
       document.getElementById("month-progress-bar").style.width = `${m.monthPct}%`;
-      document.getElementById("month-progress-label").textContent = `${m.monthPct}% through the month`;
+      document.getElementById("month-progress-label").textContent = m.isCurrent
+        ? `${m.monthPct}% through the month`
+        : (m.isPast ? "Past month" : "Upcoming month");
 
-      // FX Card
-      renderFX(m);
+      // Conversion Card (auto-fill free to spend if synced)
+      renderConversion(m);
 
       // Overview Page
       document.getElementById("ov-total-out").textContent = fmtEUR(m.totalOut);
       const outPct = m.income > 0 ? Math.round((m.totalOut / m.income) * 100) : 0;
       document.getElementById("ov-out-pct").textContent = `${outPct}% of monthly income`;
-      document.getElementById("ov-annual-free").textContent = fmtEUR(m.free * 12);
-      document.getElementById("ov-annual-free").classList.toggle("over-budget", m.free < 0);
-      document.getElementById("ov-annual-opt").textContent = fmtEUR(m.optional * 12);
+      document.getElementById("ov-annual-free").textContent = fmtEUR(m.annualFree);
+      document.getElementById("ov-annual-free").classList.toggle("over-budget", m.annualFree < 0);
+      document.getElementById("ov-annual-opt").textContent = fmtEUR(m.annualOptional);
 
       // Allocation Bar
       const pFixed = m.income > 0 ? Math.min(100, (m.fixed / m.income) * 100) : 0;
@@ -1370,8 +1756,12 @@ html, body {
 
       // Overview Breakdown Lists
       const activeExpenses = [
-        ...state.fixed.map(x => ({ ...x, color: "var(--accent-fixed)", tag: "Fixed" })),
-        ...state.optional.filter(x => x.enabled).map(x => ({ ...x, color: "var(--accent-optional)", tag: "Optional" }))
+        ...m.fixedBreakdown
+          .filter(x => x.monthAmount > 0)
+          .map(x => ({ name: x.name, amount: x.monthAmount, color: "var(--accent-fixed)", tag: FREQ_LABELS[x.frequency] })),
+        ...state.optional
+          .filter(x => x.enabled)
+          .map(x => ({ name: x.name, amount: x.amount, color: "var(--accent-optional)", tag: "Optional" }))
       ].sort((a, b) => b.amount - a.amount);
 
       document.getElementById("ov-expense-count").textContent = `${activeExpenses.length} active`;
@@ -1382,15 +1772,19 @@ html, body {
             return `
               <div class="breakdown-item">
                 <div class="breakdown-head">
-                  <span class="breakdown-name"><span class="dot" style="background:${item.color}"></span>${escapeHtml(item.name)}</span>
-                  <span class="num"><strong>${fmtEUR(item.amount)}</strong> <span class="breakdown-meta">(${Math.round(share)}%)</span></span>
+                  <span class="breakdown-name">
+                    <span class="dot" style="background:${item.color}"></span>
+                    <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.name)}</span>
+                    <span class="freq-tag">${item.tag}</span>
+                  </span>
+                  <span class="num" style="flex-shrink:0;"><strong>${fmtEUR(item.amount)}</strong> <span class="breakdown-meta">(${Math.round(share)}%)</span></span>
                 </div>
                 <div class="progress-track" style="margin-top:0; height:6px;">
                   <div class="progress-fill" style="width:${share}%; background:${item.color};"></div>
                 </div>
               </div>`;
           }).join("")
-        : `<div class="empty-state">No active expenses yet.</div>`;
+        : `<div class="empty-state">No active expenses this month.</div>`;
 
       document.getElementById("ov-income-count").textContent = `${state.income.length} sources`;
       const incListEl = document.getElementById("ov-income-list");
@@ -1410,7 +1804,7 @@ html, body {
           }).join("")
         : `<div class="empty-state">Add your monthly income in Finances.</div>`;
 
-      // Finances totals
+      // Finances Totals
       document.getElementById("fin-income-total").textContent = fmtEUR(m.income);
       document.getElementById("fin-fixed-total").textContent = fmtEUR(m.fixed);
       document.getElementById("fin-optional-total").textContent = fmtEUR(m.optional);
@@ -1418,12 +1812,12 @@ html, body {
 
     // ---------- Render Finances Editable Lists ----------
     function renderFinancesLists() {
-      renderList("income", "list-income", false);
-      renderList("fixed", "list-fixed", false);
-      renderList("optional", "list-optional", true);
+      renderSimpleList("income", "list-income", false);
+      renderFixedList();
+      renderSimpleList("optional", "list-optional", true);
     }
 
-    function renderList(type, containerId, hasToggle) {
+    function renderSimpleList(type, containerId, hasToggle) {
       const container = document.getElementById(containerId);
       const items = state[type];
 
@@ -1434,29 +1828,73 @@ html, body {
 
       container.innerHTML = items.map(item => `
         <div class="item-row ${hasToggle && !item.enabled ? "inactive" : ""}" data-type="${type}" data-id="${item.id}">
-          <div class="item-left">
-            ${hasToggle ? `
-              <label class="switch" aria-label="Toggle ${escapeHtml(item.name)}">
-                <input type="checkbox" class="item-toggle" ${item.enabled ? "checked" : ""} />
-                <span class="slider"></span>
-              </label>
-            ` : ""}
-            <input class="item-name-input" type="text" value="${escapeAttr(item.name)}" aria-label="Item name" />
-          </div>
-          <div class="item-right">
-            <div class="amount-wrap">
-              <span>€</span>
-              <input class="amount-input" type="number" step="0.01" min="0" value="${item.amount}" aria-label="Amount" />
+          <div class="item-main">
+            <div class="item-left">
+              ${hasToggle ? `
+                <label class="switch" aria-label="Toggle ${escapeHtml(item.name)}">
+                  <input type="checkbox" class="item-toggle" ${item.enabled ? "checked" : ""} />
+                  <span class="slider"></span>
+                </label>
+              ` : ""}
+              <input class="item-name-input" type="text" value="${escapeAttr(item.name)}" aria-label="Item name" />
             </div>
-            <button class="btn-del" aria-label="Delete item" title="Remove">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
+            <div class="item-right">
+              <div class="amount-wrap">
+                <span>€</span>
+                <input class="amount-input" type="number" step="0.01" min="0" value="${item.amount}" aria-label="Amount" />
+              </div>
+              <button class="btn-del" aria-label="Delete item" title="Remove">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
           </div>
         </div>
       `).join("");
     }
 
-    // ---------- Live ECB Exchange Rates (Frankfurter API) ----------
+    function renderFixedList() {
+      const container = document.getElementById("list-fixed");
+      const items = state.fixed;
+
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state">No fixed expenses yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const needsDate = item.frequency === "quarterly" || item.frequency === "annual";
+        return `
+          <div class="item-row" data-type="fixed" data-id="${item.id}">
+            <div class="item-main">
+              <div class="item-left">
+                <input class="item-name-input" type="text" value="${escapeAttr(item.name)}" aria-label="Expense name" />
+              </div>
+              <div class="item-right">
+                <div class="amount-wrap">
+                  <span>€</span>
+                  <input class="amount-input" type="number" step="0.01" min="0" value="${item.amount}" aria-label="Amount" />
+                </div>
+                <button class="btn-del" aria-label="Delete item" title="Remove">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+              </div>
+            </div>
+            <div class="item-meta-row">
+              <select class="mini-select item-freq-select" aria-label="Frequency">
+                <option value="monthly" ${item.frequency === "monthly" ? "selected" : ""}>Monthly</option>
+                <option value="weekly" ${item.frequency === "weekly" ? "selected" : ""}>Weekly</option>
+                <option value="quarterly" ${item.frequency === "quarterly" ? "selected" : ""}>Per Quarter</option>
+                <option value="annual" ${item.frequency === "annual" ? "selected" : ""}>Annual</option>
+              </select>
+              <input class="mini-date item-date-input ${needsDate ? "" : "hidden"}" type="date" value="${escapeAttr(item.startDate || todayISO())}" aria-label="Start date" />
+              <span class="schedule-hint">${getScheduleHint(item)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---------- Conversion (Frankfurter ECB API) ----------
     async function fetchLiveFX() {
       try {
         const cached = localStorage.getItem(FX_CACHE_KEY);
@@ -1478,18 +1916,27 @@ html, body {
       } catch (e) {
         fxState.live = false;
       }
-      renderFX(computeMetrics());
+      renderConversion(computeMetrics());
     }
 
-    function renderFX(m) {
+    function renderConversion(m) {
+      const inputEl = document.getElementById("conv-amount-input");
+      const autoBtn = document.getElementById("conv-autofill-btn");
+
+      const sourceAmount = convState.autoFill ? Math.max(0, m.free) : Math.max(0, convState.customAmount);
+
+      if (convState.autoFill && document.activeElement !== inputEl) {
+        inputEl.value = Math.round(sourceAmount * 100) / 100;
+      }
+      autoBtn.classList.toggle("synced", convState.autoFill);
+
       const cur = fxState.selected;
       const rate = fxState.rates[cur] || 1;
-      const converted = Math.max(0, m.free) * rate;
-      const dailyConverted = Math.max(0, m.dailyFree) * rate;
+      const converted = sourceAmount * rate;
 
       document.getElementById("fx-converted-total").textContent = fmtCur(converted, cur);
       document.getElementById("fx-rate-detail").textContent =
-        `1 EUR = ${rate.toFixed(cur === "JPY" ? 1 : 3)} ${cur} · ${fmtCur(dailyConverted, cur)}/day${fxState.date ? ` (${fxState.date})` : ""}`;
+        `1 EUR = ${rate.toFixed(cur === "JPY" ? 1 : 3)} ${cur}${fxState.date ? ` · ECB ${fxState.date}` : ""}`;
 
       const badge = document.getElementById("fx-status");
       badge.innerHTML = fxState.live
@@ -1497,7 +1944,95 @@ html, body {
         : `<span class="dot" style="background:var(--accent-warn)"></span>Cached`;
     }
 
-    // ---------- Interactions & Events ----------
+    // ---------- GitHub Gist Cloud Auto-Sync ----------
+    function updateSyncUI(statusText, isLive = false) {
+      document.getElementById("sync-status-text").textContent = statusText;
+      const headerBadge = document.getElementById("header-sync-badge");
+      if (syncCfg.token && syncCfg.gistId) {
+        headerBadge.classList.remove("hidden");
+        headerBadge.innerHTML = `<span class="dot ${isLive ? "dot-live" : ""}" style="${isLive ? "" : "background:var(--accent-warn)"}"></span>${statusText}`;
+      } else {
+        headerBadge.classList.add("hidden");
+      }
+    }
+
+    function scheduleCloudPush() {
+      clearTimeout(syncTimer);
+      updateSyncUI("Saving…", false);
+      syncTimer = setTimeout(() => pushToGist(), 1200);
+    }
+
+    async function pushToGist() {
+      if (!syncCfg.token) return;
+      const payload = {
+        description: "iSpend Financial Data (Auto-Synced)",
+        public: false,
+        files: {
+          "ispend-data.json": { content: JSON.stringify(state, null, 2) }
+        }
+      };
+
+      try {
+        const url = syncCfg.gistId
+          ? `https://api.github.com/gists/${syncCfg.gistId}`
+          : "https://api.github.com/gists";
+        const method = syncCfg.gistId ? "PATCH" : "POST";
+
+        const res = await fetch(url, {
+          method,
+          headers: {
+            Authorization: `Bearer ${syncCfg.token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error(`GitHub ${res.status}`);
+        const data = await res.json();
+        if (!syncCfg.gistId && data.id) {
+          syncCfg.gistId = data.id;
+          saveSyncCfg();
+          document.getElementById("sync-gist-input").value = data.id;
+        }
+        updateSyncUI("Synced", true);
+      } catch (err) {
+        updateSyncUI("Sync error", false);
+      }
+    }
+
+    async function pullFromGist(forceOverwrite = false) {
+      if (!syncCfg.token || !syncCfg.gistId) return;
+      updateSyncUI("Syncing…", false);
+      try {
+        const res = await fetch(`https://api.github.com/gists/${syncCfg.gistId}`, {
+          headers: {
+            Authorization: `Bearer ${syncCfg.token}`,
+            Accept: "application/vnd.github+json"
+          }
+        });
+        if (!res.ok) throw new Error(`GitHub ${res.status}`);
+        const data = await res.json();
+        const file = data.files && data.files["ispend-data.json"];
+        if (file && file.content) {
+          const remote = normalizeState(JSON.parse(file.content));
+          if (forceOverwrite || remote.updatedAt > state.updatedAt) {
+            state = remote;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderFinancesLists();
+            renderAll();
+          } else if (state.updatedAt > remote.updatedAt) {
+            await pushToGist();
+            return;
+          }
+        }
+        updateSyncUI("Synced", true);
+      } catch (err) {
+        updateSyncUI("Offline", false);
+      }
+    }
+
+    // ---------- Events & Interactions ----------
     function switchView(viewName) {
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
@@ -1512,16 +2047,59 @@ html, body {
       btn.addEventListener("click", () => switchView(btn.dataset.jump));
     });
 
-    // FX Currency Pill Switcher
+    // Month Navigation
+    function stepMonth(delta) {
+      const d = new Date(viewYear, viewMonth + delta, 1);
+      viewYear = d.getFullYear();
+      viewMonth = d.getMonth();
+      renderAll();
+    }
+
+    function resetToToday() {
+      const t = new Date();
+      viewYear = t.getFullYear();
+      viewMonth = t.getMonth();
+      renderAll();
+    }
+
+    document.querySelectorAll("[data-month-step]").forEach(btn => {
+      btn.addEventListener("click", () => stepMonth(Number(btn.dataset.monthStep)));
+    });
+    document.getElementById("home-today-btn").addEventListener("click", resetToToday);
+    document.getElementById("ov-today-btn").addEventListener("click", resetToToday);
+
+    // Conversion Inputs
+    document.getElementById("conv-amount-input").addEventListener("input", e => {
+      convState.autoFill = false;
+      convState.customAmount = parseFloat(e.target.value) || 0;
+      renderConversion(computeMetrics());
+    });
+
+    document.getElementById("conv-autofill-btn").addEventListener("click", () => {
+      convState.autoFill = true;
+      renderConversion(computeMetrics());
+    });
+
     document.getElementById("fx-pills").addEventListener("click", e => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
       fxState.selected = chip.dataset.cur;
       document.querySelectorAll("#fx-pills .chip").forEach(c => c.classList.toggle("active", c === chip));
-      renderFX(computeMetrics());
+      renderConversion(computeMetrics());
     });
 
-    // Finances Inline Editing & Toggles (Event Delegation)
+    // Add Fixed Form: show start date only for Quarterly / Annual
+    const addFixedFreq = document.getElementById("add-fixed-freq");
+    const addFixedStart = document.getElementById("add-fixed-start");
+    addFixedStart.value = todayISO();
+
+    addFixedFreq.addEventListener("change", () => {
+      const needsDate = addFixedFreq.value === "quarterly" || addFixedFreq.value === "annual";
+      addFixedStart.classList.toggle("hidden", !needsDate);
+      if (needsDate && !addFixedStart.value) addFixedStart.value = todayISO();
+    });
+
+    // Finances Inline Editing
     document.getElementById("view-finances").addEventListener("input", e => {
       const row = e.target.closest(".item-row");
       if (!row) return;
@@ -1533,20 +2111,38 @@ html, body {
         item.name = e.target.value;
       } else if (e.target.classList.contains("amount-input")) {
         item.amount = Math.max(0, parseFloat(e.target.value) || 0);
+        const hint = row.querySelector(".schedule-hint");
+        if (hint) hint.textContent = getScheduleHint(item);
       }
       saveState();
       renderAll();
     });
 
     document.getElementById("view-finances").addEventListener("change", e => {
-      if (!e.target.classList.contains("item-toggle")) return;
       const row = e.target.closest(".item-row");
+      if (!row) return;
       const { type, id } = row.dataset;
       const item = state[type].find(x => x.id === id);
       if (!item) return;
 
-      item.enabled = e.target.checked;
-      row.classList.toggle("inactive", !item.enabled);
+      if (e.target.classList.contains("item-toggle")) {
+        item.enabled = e.target.checked;
+        row.classList.toggle("inactive", !item.enabled);
+      } else if (e.target.classList.contains("item-freq-select")) {
+        item.frequency = e.target.value;
+        const needsDate = item.frequency === "quarterly" || item.frequency === "annual";
+        const dateEl = row.querySelector(".item-date-input");
+        if (needsDate && !item.startDate) {
+          item.startDate = todayISO();
+          dateEl.value = item.startDate;
+        }
+        dateEl.classList.toggle("hidden", !needsDate);
+        row.querySelector(".schedule-hint").textContent = getScheduleHint(item);
+      } else if (e.target.classList.contains("item-date-input")) {
+        item.startDate = e.target.value;
+        row.querySelector(".schedule-hint").textContent = getScheduleHint(item);
+      }
+
       saveState();
       renderAll();
     });
@@ -1562,7 +2158,7 @@ html, body {
       renderAll();
     });
 
-    // Quick-Add Forms
+    // Quick-Add Simple Forms (Income & Optional)
     document.querySelectorAll(".add-form").forEach(form => {
       form.addEventListener("submit", e => {
         e.preventDefault();
@@ -1572,37 +2168,117 @@ html, body {
         const amount = Math.max(0, parseFloat(amtInput.value) || 0);
         if (!name) return;
 
-        const newItem = {
+        state[type].push({
           id: `${type[0]}${Date.now()}`,
           name,
           amount,
           ...(type === "optional" ? { enabled: true } : {})
-        };
-
-        state[type].push(newItem);
+        });
         saveState();
         form.reset();
-        nameInput.focus();
         renderFinancesLists();
         renderAll();
       });
     });
 
-    // Export & Reset
+    // Quick-Add Fixed Form
+    document.getElementById("add-fixed-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.elements.name.value.trim();
+      const amount = Math.max(0, parseFloat(form.elements.amount.value) || 0);
+      const frequency = form.elements.frequency.value;
+      const needsDate = frequency === "quarterly" || frequency === "annual";
+      const startDate = needsDate ? (form.elements.startDate.value || todayISO()) : "";
+      if (!name) return;
+
+      state.fixed.push({
+        id: `f${Date.now()}`,
+        name,
+        amount,
+        frequency,
+        startDate
+      });
+      saveState();
+      form.reset();
+      addFixedStart.value = todayISO();
+      addFixedStart.classList.add("hidden");
+      renderFinancesLists();
+      renderAll();
+    });
+
+    // Export / Import / Reset
     document.getElementById("export-btn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "ispend-backup.json";
+      a.download = `ispend-backup-${todayISO()}.json`;
       a.click();
+    });
+
+    const importFileInput = document.getElementById("import-file");
+    document.getElementById("import-btn").addEventListener("click", () => importFileInput.click());
+
+    importFileInput.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed.income) || !Array.isArray(parsed.fixed)) {
+            throw new Error("Invalid format");
+          }
+          state = normalizeState(parsed);
+          saveState();
+          renderFinancesLists();
+          renderAll();
+          alert("iSpend data imported successfully.");
+        } catch (err) {
+          alert("Could not import file. Make sure it's a valid iSpend JSON export.");
+        }
+        importFileInput.value = "";
+      };
+      reader.readAsText(file);
     });
 
     document.getElementById("reset-btn").addEventListener("click", () => {
       if (!confirm("Reset all iSpend numbers to demo defaults?")) return;
-      state = structuredClone(DEFAULT_DATA);
+      state = normalizeState(structuredClone(DEFAULT_DATA));
       saveState();
       renderFinancesLists();
       renderAll();
+    });
+
+    // Cloud Sync Panel Controls
+    document.getElementById("toggle-sync-panel-btn").addEventListener("click", () => {
+      document.getElementById("sync-panel").classList.toggle("open");
+    });
+
+    document.getElementById("sync-connect-btn").addEventListener("click", async () => {
+      const token = document.getElementById("sync-token-input").value.trim();
+      const gistId = document.getElementById("sync-gist-input").value.trim();
+      if (!token) {
+        alert("Paste a GitHub Personal Access Token with 'gist' permission.");
+        return;
+      }
+      syncCfg = { token, gistId };
+      saveSyncCfg();
+      if (gistId) {
+        await pullFromGist(true);
+      } else {
+        await pushToGist();
+      }
+    });
+
+    document.getElementById("sync-now-btn").addEventListener("click", () => pullFromGist(false));
+
+    document.getElementById("sync-disconnect-btn").addEventListener("click", () => {
+      syncCfg = { token: "", gistId: "" };
+      saveSyncCfg();
+      document.getElementById("sync-token-input").value = "";
+      document.getElementById("sync-gist-input").value = "";
+      updateSyncUI("Local only", false);
     });
 
     // Light / Dark Glass Theme Toggle
@@ -1626,14 +2302,17 @@ html, body {
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
     }
-    function escapeAttr(str) {
-      return escapeHtml(str);
-    }
+    function escapeAttr(str) { return escapeHtml(str); }
 
     // Boot
+    document.getElementById("sync-token-input").value = syncCfg.token || "";
+    document.getElementById("sync-gist-input").value = syncCfg.gistId || "";
     renderFinancesLists();
     renderAll();
     fetchLiveFX();
+    if (syncCfg.token && syncCfg.gistId) {
+      pullFromGist(false);
+    }
   </script>
 </body>
 </html>
