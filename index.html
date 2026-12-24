@@ -819,6 +819,97 @@
       color: var(--text-muted);
       font-size: 0.85rem;
     }
+
+    /* ---------- Mobile & Grid Overflow Fix ---------- */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.bento-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bento-grid > *,
+.stack > *,
+.card,
+.glass {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ring-legend {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .bento-grid-2 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .bento-grid-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .card,
+  .hero-card {
+    padding: 18px 16px;
+  }
+
+  .item-row {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .item-left {
+    gap: 8px;
+  }
+
+  .item-name-input,
+  .amount-input,
+  .glass-input {
+    font-size: 16px; /* Prevents iOS Safari zoom on focus */
+    min-width: 0;
+  }
+
+  .amount-input {
+    width: 62px;
+  }
+
+  /* Clean 2-row quick-add layout on iPhone */
+  .add-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .add-form .glass-input:first-child {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .add-form .glass-input.amt {
+    flex: unset;
+    width: 100%;
+    text-align: left;
+  }
+
+  .add-form .btn-primary {
+    padding: 11px 22px;
+  }
+
+  .legend-val {
+    font-size: 0.92rem;
+  }
+}
   </style>
 </head>
 <body>
