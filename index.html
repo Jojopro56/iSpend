@@ -1494,10 +1494,13 @@
     }
 
     function saveState(triggerCloud = true) {
-      state.updatedAt = Date.now();
+      state.updatedAt = Math.max(Date.now(), (Number(state.updatedAt) || 0) + 1);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (triggerCloud && syncCfg.token && syncCfg.gistId) {
-        scheduleCloudPush();
+      if (triggerCloud) {
+        localStorage.setItem("ispend_sync_dirty_v1", "1");
+        if (syncCfg.token && syncCfg.gistId) {
+          scheduleCloudPush();
+        }
       }
     }
 
@@ -1945,6 +1948,20 @@
     }
 
     // ---------- GitHub Gist Cloud Auto-Sync ----------
+    const DIRTY_KEY = "ispend_sync_dirty_v1";
+    const LAST_REV_KEY = "ispend_sync_rev_v1";
+    let isPushing = false;
+    let pushQueued = false;
+    let lastPullAt = 0;
+
+    function isDirty() {
+      return localStorage.getItem(DIRTY_KEY) === "1";
+    }
+
+    function setDirty(flag) {
+      localStorage.setItem(DIRTY_KEY, flag ? "1" : "0");
+    }
+
     function updateSyncUI(statusText, isLive = false) {
       document.getElementById("sync-status-text").textContent = statusText;
       const headerBadge = document.getElementById("header-sync-badge");
@@ -1959,18 +1976,27 @@
     function scheduleCloudPush() {
       clearTimeout(syncTimer);
       updateSyncUI("Saving…", false);
-      syncTimer = setTimeout(() => pushToGist(), 1200);
+      syncTimer = setTimeout(() => pushToGist(), 600);
     }
 
     async function pushToGist() {
       if (!syncCfg.token) return;
-      const payload = {
+      clearTimeout(syncTimer);
+
+      if (isPushing) {
+        pushQueued = true;
+        return;
+      }
+
+      isPushing = true;
+      const snapshotUpdatedAt = state.updatedAt;
+      const bodyStr = JSON.stringify({
         description: "iSpend Financial Data (Auto-Synced)",
         public: false,
         files: {
           "ispend-data.json": { content: JSON.stringify(state, null, 2) }
         }
-      };
+      });
 
       try {
         const url = syncCfg.gistId
@@ -1980,57 +2006,139 @@
 
         const res = await fetch(url, {
           method,
+          cache: "no-store",
+          keepalive: bodyStr.length < 60000,
           headers: {
             Authorization: `Bearer ${syncCfg.token}`,
             Accept: "application/vnd.github+json",
             "Content-Type": "application/json"
           },
-          body: JSON.stringify(payload)
+          body: bodyStr
         });
 
-        if (!res.ok) throw new Error(`GitHub ${res.status}`);
+        if (!res.ok) {
+          updateSyncUI(`Err ${res.status}`, false);
+          return;
+        }
+
         const data = await res.json();
         if (!syncCfg.gistId && data.id) {
           syncCfg.gistId = data.id;
           saveSyncCfg();
           document.getElementById("sync-gist-input").value = data.id;
         }
-        updateSyncUI("Synced", true);
+        if (data.updated_at) {
+          localStorage.setItem(LAST_REV_KEY, data.updated_at);
+        }
+
+        if (state.updatedAt === snapshotUpdatedAt) {
+          setDirty(false);
+          updateSyncUI("Synced", true);
+        } else {
+          pushQueued = true;
+        }
       } catch (err) {
-        updateSyncUI("Sync error", false);
+        updateSyncUI("Offline", false);
+      } finally {
+        isPushing = false;
+        if (pushQueued) {
+          pushQueued = false;
+          pushToGist();
+        }
       }
     }
 
     async function pullFromGist(forceOverwrite = false) {
       if (!syncCfg.token || !syncCfg.gistId) return;
+      if (!forceOverwrite && isPushing) return;
+
+      lastPullAt = Date.now();
       updateSyncUI("Syncing…", false);
+
       try {
-        const res = await fetch(`https://api.github.com/gists/${syncCfg.gistId}`, {
+        const res = await fetch(`https://api.github.com/gists/${syncCfg.gistId}?t=${Date.now()}`, {
+          cache: "no-store",
           headers: {
             Authorization: `Bearer ${syncCfg.token}`,
             Accept: "application/vnd.github+json"
           }
         });
-        if (!res.ok) throw new Error(`GitHub ${res.status}`);
+
+        if (!res.ok) {
+          updateSyncUI(`Err ${res.status}`, false);
+          return;
+        }
+
         const data = await res.json();
         const file = data.files && data.files["ispend-data.json"];
-        if (file && file.content) {
-          const remote = normalizeState(JSON.parse(file.content));
-          if (forceOverwrite || remote.updatedAt > state.updatedAt) {
+        const serverRev = data.updated_at || "";
+        const lastRev = localStorage.getItem(LAST_REV_KEY) || "";
+        const remoteChanged = serverRev !== lastRev;
+        const localDirty = isDirty();
+
+        if (!file || !file.content) {
+          await pushToGist();
+          return;
+        }
+
+        const remote = normalizeState(JSON.parse(file.content));
+
+        if (forceOverwrite || (!localDirty && remoteChanged)) {
+          state = remote;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (serverRev) localStorage.setItem(LAST_REV_KEY, serverRev);
+          setDirty(false);
+          renderFinancesLists();
+          renderAll();
+          updateSyncUI("Synced", true);
+        } else if (localDirty && !remoteChanged) {
+          // Only this device changed since the last sync -> push without clock-skew loss
+          await pushToGist();
+        } else if (localDirty && remoteChanged) {
+          // Both devices changed while offline -> fall back to newer edit timestamp
+          if (state.updatedAt >= remote.updatedAt) {
+            await pushToGist();
+          } else {
             state = remote;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            if (serverRev) localStorage.setItem(LAST_REV_KEY, serverRev);
+            setDirty(false);
             renderFinancesLists();
             renderAll();
-          } else if (state.updatedAt > remote.updatedAt) {
-            await pushToGist();
-            return;
+            updateSyncUI("Synced", true);
           }
+        } else {
+          updateSyncUI("Synced", true);
         }
-        updateSyncUI("Synced", true);
       } catch (err) {
         updateSyncUI("Offline", false);
       }
     }
+
+    // Flush pending edits on app hide/close, and auto-pull when returning to a tab
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        if (syncCfg.token && syncCfg.gistId && isDirty()) {
+          pushToGist();
+        }
+      } else if (document.visibilityState === "visible") {
+        if (syncCfg.token && syncCfg.gistId && Date.now() - lastPullAt > 8000) {
+          pullFromGist(false);
+        }
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (syncCfg.token && syncCfg.gistId && isDirty()) {
+        pushToGist();
+      }
+    });
+
+    window.addEventListener("focus", () => {
+      if (syncCfg.token && syncCfg.gistId && !isDirty() && Date.now() - lastPullAt > 8000) {
+        pullFromGist(false);
+      }
+    });
 
     // ---------- Events & Interactions ----------
     function switchView(viewName) {
